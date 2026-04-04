@@ -1,60 +1,7 @@
 import React, { useState } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
-import { CheckCircle, XCircle, ArrowRight, RotateCcw, Trophy } from 'lucide-react'
-import ProgressBar from '../components/ProgressBar'
-
-const QUIZZES = {
-  '1': {
-    titulo:'Avaliação — Bem-vinda à Pluz Tech',
-    questoes:[
-      {
-        pergunta:'Qual é o principal objetivo da Pluz Tech?',
-        opcoes:[
-          { texto:'Vender produtos de beleza online', correta:false, explicacao:'A Pluz Tech não vende produtos físicos.' },
-          { texto:'Oferecer assistência de vendas via WhatsApp para clínicas de estética', correta:true, explicacao:'Correto! Somos especializados em atendimento estratégico via WhatsApp para o setor estético.' },
-          { texto:'Criar sites para clínicas de estética', correta:false, explicacao:'Não criamos sites — atuamos no WhatsApp.' },
-          { texto:'Fazer disparos de email marketing', correta:false, explicacao:'Trabalhamos com WhatsApp, não email.' },
-        ]
-      },
-      {
-        pergunta:'Quais são os 4 pilares da atuação da Pluz Tech?',
-        opcoes:[
-          { texto:'Criar, Vender, Faturar, Crescer', correta:false, explicacao:'Esses não são os pilares da Pluz Tech.' },
-          { texto:'Converter, Reter, Resgatar e Reportar', correta:true, explicacao:'Exato! Convertemos novos leads, retemos clientes ativos, resgatamos inativos e reportamos métricas.' },
-          { texto:'Atender, Agendar, Cobrar, Confirmar', correta:false, explicacao:'Esses são tarefas, não nossos pilares estratégicos.' },
-          { texto:'Prospectar, Vender, Fechar, Cobrar', correta:false, explicacao:'Esses não descrevem nossos pilares.' },
-        ]
-      },
-      {
-        pergunta:'Quem são os clientes da Pluz Tech (ICP)?',
-        opcoes:[
-          { texto:'Qualquer empresa que queira aumentar vendas', correta:false, explicacao:'Temos um ICP específico.' },
-          { texto:'Lojas de roupas e acessórios', correta:false, explicacao:'Não é nosso público-alvo.' },
-          { texto:'Profissionais e clínicas de saúde, beleza e estética com alta demanda de leads', correta:true, explicacao:'Correto! Nosso ICP são profissionais e clínicas estéticos com demanda de leads que não conseguem atender sozinhos.' },
-          { texto:'Farmácias e drogarias', correta:false, explicacao:'Não é nosso segmento de atuação.' },
-        ]
-      },
-      {
-        pergunta:'Qual é o papel da IA na Pluz Tech?',
-        opcoes:[
-          { texto:'A IA faz todo o atendimento automaticamente', correta:false, explicacao:'A IA não faz o atendimento completo — ela auxilia em pontos estratégicos.' },
-          { texto:'A IA não é utilizada', correta:false, explicacao:'A IA é um componente importante da nossa operação.' },
-          { texto:'A IA atua em pontos estratégicos: copiloto, qualificador e supervisão', correta:true, explicacao:'Correto! A IA auxilia a equipe, mas quem faz o atendimento humanizado é a assistente.' },
-          { texto:'A IA substitui a supervisão completamente', correta:false, explicacao:'A IA complementa, mas não substitui a supervisão humana.' },
-        ]
-      },
-      {
-        pergunta:'Qual é o diferencial da Marcelle como estrategista?',
-        opcoes:[
-          { texto:'Ela tem experiência em tecnologia e programação', correta:false, explicacao:'O diferencial de Marcelle é em marketing e estética, não em programação.' },
-          { texto:'Ela é formada em Medicina', correta:false, explicacao:'Marcelle é formada em Marketing.' },
-          { texto:'Ela tem formação em Marketing e vasta experiência em saúde, beleza e estética', correta:true, explicacao:'Correto! Essa combinação permite que Marcelle defina estratégias altamente eficazes para o setor estético.' },
-          { texto:'Ela é médica especialista em dermatologia', correta:false, explicacao:'Esse não é o perfil de Marcelle.' },
-        ]
-      },
-    ]
-  }
-}
+import { CheckCircle, XCircle, ArrowRight, RotateCcw, Trophy, Star } from 'lucide-react'
+import { QUIZZES } from '../data/conteudo'
 
 export default function QuizPage() {
   const { id } = useParams()
@@ -67,7 +14,7 @@ export default function QuizPage() {
 
   const q = quiz.questoes[questaoAtual]
   const respondeuEsta = respostas[questaoAtual] !== undefined
-  const acertos = Object.entries(respostas).filter(([i,r]) => quiz.questoes[parseInt(i)].opcoes[r].correta).length
+  const acertos = Object.entries(respostas).filter(([i, r]) => quiz.questoes[parseInt(i)].opcoes[r].correta).length
   const porcentagem = Math.round(acertos / quiz.questoes.length * 100)
   const aprovado = porcentagem >= 80
 
@@ -79,43 +26,135 @@ export default function QuizPage() {
 
   function proxima() {
     setRespondendo(false)
-    if (questaoAtual < quiz.questoes.length - 1) setQuestaoAtual(q => q+1)
+    if (questaoAtual < quiz.questoes.length - 1) setQuestaoAtual(q => q + 1)
     else setFinalizado(true)
   }
 
   if (finalizado) return (
-    <div className="min-h-screen bg-[#FAF7F2] flex items-center justify-center p-4">
-      <div className="bg-white rounded-3xl p-10 max-w-md w-full text-center shadow-xl">
-        <div className="w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6"
-          style={{background: aprovado ? '#d1fae5' : '#fee2e2'}}>
-          {aprovado ? <Trophy size={36} className="text-green-600"/> : <XCircle size={36} className="text-red-500"/>}
+    <div style={{
+      minHeight: '100vh', background: '#0F0F0F',
+      display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 16
+    }}>
+      <div style={{
+        background: '#1a1a1a', border: '1px solid #2a2a2a', borderRadius: 24,
+        padding: '48px 40px', maxWidth: 460, width: '100%', textAlign: 'center'
+      }}>
+        {/* Ícone de resultado */}
+        <div style={{
+          width: 88, height: 88, borderRadius: '50%', margin: '0 auto 24px',
+          display: 'flex', alignItems: 'center', justifyContent: 'center',
+          background: aprovado ? 'rgba(34,197,94,0.12)' : 'rgba(239,68,68,0.12)',
+          border: `2px solid ${aprovado ? '#22c55e' : '#ef4444'}`
+        }}>
+          {aprovado
+            ? <Trophy size={40} color="#22c55e" />
+            : <XCircle size={40} color="#ef4444" />
+          }
         </div>
-        <h2 className="text-2xl font-bold text-[#0F0F0F] mb-2">{aprovado ? 'Parabéns! 🎉' : 'Quase lá!'}</h2>
-        <div className="text-5xl font-bold my-4" style={{color: aprovado ? '#16A34A' : '#DC2626'}}>{porcentagem}%</div>
-        <p className="text-gray-500 mb-2">{acertos} de {quiz.questoes.length} questões corretas</p>
+
+        <h2 style={{ color: '#FAF7F2', fontSize: 24, fontWeight: 700, marginBottom: 8 }}>
+          {aprovado ? 'Parabéns! 🎉' : 'Quase lá!'}
+        </h2>
+
+        {aprovado && (
+          <p style={{ color: '#9ca3af', fontSize: 14, marginBottom: 16 }}>
+            Você dominou o conteúdo deste módulo!
+          </p>
+        )}
+
+        {/* Percentual grande */}
+        <div style={{
+          fontSize: 64, fontWeight: 800, margin: '12px 0',
+          color: aprovado ? '#22c55e' : '#ef4444',
+          lineHeight: 1
+        }}>
+          {porcentagem}%
+        </div>
+
+        <p style={{ color: '#6b7280', fontSize: 14, marginBottom: 20 }}>
+          {acertos} de {quiz.questoes.length} questões corretas
+        </p>
+
+        {/* Barra de resultado */}
+        <div style={{
+          background: '#111111', borderRadius: 8, height: 8,
+          overflow: 'hidden', marginBottom: 24
+        }}>
+          <div style={{
+            height: '100%', width: `${porcentagem}%`,
+            background: aprovado ? '#22c55e' : '#ef4444',
+            borderRadius: 8, transition: 'width 0.8s ease'
+          }} />
+        </div>
+
+        {/* Mensagem de resultado */}
         {aprovado ? (
-          <div className="bg-green-50 border border-green-200 rounded-xl p-4 mb-6 text-sm text-green-700">
-            Módulo concluído com sucesso! Continue para o próximo.
+          <div style={{
+            background: 'rgba(34,197,94,0.08)', border: '1px solid rgba(34,197,94,0.2)',
+            borderRadius: 12, padding: '14px 16px', marginBottom: 28
+          }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 8, justifyContent: 'center' }}>
+              <Star size={16} color="#22c55e" />
+              <p style={{ color: '#22c55e', fontSize: 13, fontWeight: 600, margin: 0 }}>
+                Módulo concluído com sucesso!
+              </p>
+            </div>
+            <p style={{ color: '#6b7280', fontSize: 12, marginTop: 6, marginBottom: 0 }}>
+              Continue para o próximo módulo e avance na trilha de treinamento.
+            </p>
           </div>
         ) : (
-          <div className="bg-red-50 border border-red-200 rounded-xl p-4 mb-6 text-sm text-red-700">
-            Nota mínima: 80%. Recomendamos rever as aulas antes de tentar novamente.
+          <div style={{
+            background: 'rgba(239,68,68,0.08)', border: '1px solid rgba(239,68,68,0.2)',
+            borderRadius: 12, padding: '14px 16px', marginBottom: 28
+          }}>
+            <p style={{ color: '#ef4444', fontSize: 13, fontWeight: 600, margin: '0 0 4px' }}>
+              Nota mínima: 80%
+            </p>
+            <p style={{ color: '#6b7280', fontSize: 12, margin: 0 }}>
+              Recomendamos rever as aulas deste módulo antes de tentar novamente.
+            </p>
           </div>
         )}
-        <div className="flex gap-3">
-          <button onClick={() => nav(-1)} className="flex-1 py-3 rounded-xl border border-[#F0EBE3] text-sm font-medium hover:border-[#8B6F47] transition-colors">
+
+        {/* Botões */}
+        <div style={{ display: 'flex', gap: 10 }}>
+          <button
+            onClick={() => nav(-1)}
+            style={{
+              flex: 1, padding: '12px', borderRadius: 12,
+              border: '1px solid #2a2a2a', background: 'transparent',
+              color: '#9ca3af', fontSize: 13, fontWeight: 500, cursor: 'pointer'
+            }}
+          >
             Voltar
           </button>
+
           {!aprovado && (
-            <button onClick={() => {setQuestaoAtual(0);setRespostas({});setRespondendo(false);setFinalizado(false)}}
-              className="flex-1 py-3 rounded-xl bg-[#8B6F47] text-white text-sm font-medium flex items-center justify-center gap-2 hover:bg-[#C4A882] transition-colors">
-              <RotateCcw size={14}/> Refazer
+            <button
+              onClick={() => { setQuestaoAtual(0); setRespostas({}); setRespondendo(false); setFinalizado(false) }}
+              style={{
+                flex: 1, padding: '12px', borderRadius: 12,
+                background: '#8B6F47', color: '#FAF7F2',
+                fontSize: 13, fontWeight: 600, border: 'none', cursor: 'pointer',
+                display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6
+              }}
+            >
+              <RotateCcw size={14} /> Refazer
             </button>
           )}
+
           {aprovado && (
-            <button onClick={() => nav('/')}
-              className="flex-1 py-3 rounded-xl bg-[#0F0F0F] text-white text-sm font-medium hover:bg-[#8B6F47] transition-colors">
-              Ir ao dashboard
+            <button
+              onClick={() => nav('/')}
+              style={{
+                flex: 1, padding: '12px', borderRadius: 12,
+                background: '#8B6F47', color: '#FAF7F2',
+                fontSize: 13, fontWeight: 600, border: 'none', cursor: 'pointer',
+                display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6
+              }}
+            >
+              Ir ao dashboard <ArrowRight size={14} />
             </button>
           )}
         </div>
@@ -124,52 +163,172 @@ export default function QuizPage() {
   )
 
   return (
-    <div className="min-h-screen bg-[#FAF7F2] p-8">
-      <div className="max-w-2xl mx-auto">
-        <div className="flex items-center justify-between mb-6">
-          <h1 className="text-lg font-bold text-[#0F0F0F]">{quiz.titulo}</h1>
-          <span className="text-sm text-gray-500">{questaoAtual+1}/{quiz.questoes.length}</span>
+    <div style={{ minHeight: '100vh', background: '#0F0F0F', padding: '32px 16px' }}>
+      <div style={{ maxWidth: 680, margin: '0 auto' }}>
+        {/* Header */}
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 20 }}>
+          <h1 style={{ color: '#FAF7F2', fontSize: 17, fontWeight: 700, margin: 0 }}>
+            {quiz.titulo}
+          </h1>
+          <span style={{
+            color: '#8B6F47', fontSize: 13, fontWeight: 600,
+            background: 'rgba(139,111,71,0.1)', padding: '4px 12px', borderRadius: 20
+          }}>
+            {questaoAtual + 1}/{quiz.questoes.length}
+          </span>
         </div>
-        <ProgressBar value={(questaoAtual+1)/quiz.questoes.length*100} height={6}/>
 
-        <div className="bg-white rounded-2xl p-8 mt-6 border border-[#F0EBE3]">
-          <h2 className="text-lg font-semibold text-[#0F0F0F] mb-6">{q.pergunta}</h2>
-          <div className="space-y-3">
+        {/* Barra de progresso */}
+        <div style={{ background: '#1a1a1a', borderRadius: 8, height: 6, overflow: 'hidden', marginBottom: 24 }}>
+          <div style={{
+            height: '100%',
+            width: `${(questaoAtual + 1) / quiz.questoes.length * 100}%`,
+            background: '#8B6F47', borderRadius: 8, transition: 'width 0.4s ease'
+          }} />
+        </div>
+
+        {/* Card da questão */}
+        <div style={{
+          background: '#1a1a1a', borderRadius: 20, padding: '32px',
+          border: '1px solid #2a2a2a'
+        }}>
+          <h2 style={{ color: '#FAF7F2', fontSize: 17, fontWeight: 600, marginBottom: 24, lineHeight: 1.5 }}>
+            {q.pergunta}
+          </h2>
+
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
             {q.opcoes.map((op, i) => {
               const selecionada = respostas[questaoAtual] === i
-              let cls = 'border-[#F0EBE3] hover:border-[#8B6F47] cursor-pointer'
-              if (respondendo && selecionada) {
-                cls = op.correta ? 'border-green-400 bg-green-50' : 'border-red-400 bg-red-50'
+              let borderColor = '#2a2a2a'
+              let bgColor = '#111111'
+              let textColor = '#FAF7F2'
+
+              if (respondendo && selecionada && op.correta) {
+                borderColor = '#22c55e'
+                bgColor = 'rgba(34,197,94,0.08)'
+              } else if (respondendo && selecionada && !op.correta) {
+                borderColor = '#ef4444'
+                bgColor = 'rgba(239,68,68,0.08)'
               } else if (respondendo && op.correta) {
-                cls = 'border-green-400 bg-green-50'
+                borderColor = '#22c55e'
+                bgColor = 'rgba(34,197,94,0.05)'
               } else if (!respondendo) {
-                cls = 'border-[#F0EBE3] hover:border-[#8B6F47] cursor-pointer'
+                borderColor = '#2a2a2a'
+                bgColor = '#111111'
               }
+
+              const letraCircleBg = respondendo && op.correta
+                ? '#22c55e'
+                : respondendo && selecionada && !op.correta
+                  ? '#ef4444'
+                  : selecionada
+                    ? '#8B6F47'
+                    : 'transparent'
+
+              const letraBorder = respondendo && op.correta
+                ? '#22c55e'
+                : respondendo && selecionada && !op.correta
+                  ? '#ef4444'
+                  : '#3a3a3a'
+
+              const letraColor = respondendo && (op.correta || selecionada)
+                ? '#FAF7F2'
+                : '#6b7280'
+
               return (
-                <div key={i} onClick={() => responder(i)}
-                  className={`flex items-start gap-3 p-4 rounded-xl border-2 transition-all ${cls}`}>
-                  <div className={`w-6 h-6 rounded-full border-2 flex items-center justify-center flex-shrink-0 mt-0.5 text-xs font-bold
-                    ${respondendo && op.correta ? 'border-green-500 bg-green-500 text-white' :
-                      respondendo && selecionada && !op.correta ? 'border-red-500 bg-red-500 text-white' :
-                      'border-gray-300'}`}>
-                    {respondendo && op.correta ? '✓' : respondendo && selecionada && !op.correta ? '✕' : String.fromCharCode(65+i)}
+                <div
+                  key={i}
+                  onClick={() => responder(i)}
+                  style={{
+                    display: 'flex', alignItems: 'flex-start', gap: 12,
+                    padding: '14px 16px', borderRadius: 14,
+                    border: `2px solid ${borderColor}`, background: bgColor,
+                    cursor: respondendo ? 'default' : 'pointer',
+                    transition: 'all 0.2s ease'
+                  }}
+                >
+                  {/* Letra */}
+                  <div style={{
+                    width: 28, height: 28, borderRadius: '50%',
+                    border: `2px solid ${letraBorder}`,
+                    background: letraCircleBg,
+                    display: 'flex', alignItems: 'center', justifyContent: 'center',
+                    flexShrink: 0, fontSize: 11, fontWeight: 700, color: letraColor,
+                    marginTop: 1
+                  }}>
+                    {respondendo && op.correta
+                      ? '✓'
+                      : respondendo && selecionada && !op.correta
+                        ? '✕'
+                        : String.fromCharCode(65 + i)}
                   </div>
-                  <div>
-                    <p className="text-sm text-[#0F0F0F]">{op.texto}</p>
-                    {respondendo && (selecionada || op.correta) && (
-                      <p className="text-xs text-gray-600 mt-1 italic">{op.explicacao}</p>
+
+                  {/* Texto */}
+                  <div style={{ flex: 1 }}>
+                    <p style={{ color: textColor, fontSize: 14, margin: 0, lineHeight: 1.5 }}>
+                      {op.texto}
+                    </p>
+
+                    {/* Explicação após responder */}
+                    {respondendo && (selecionada || op.correta) && op.explicacao && (
+                      <div style={{
+                        marginTop: 8,
+                        padding: '8px 12px',
+                        borderRadius: 8,
+                        background: op.correta ? 'rgba(34,197,94,0.1)' : 'rgba(239,68,68,0.1)',
+                        borderLeft: `3px solid ${op.correta ? '#22c55e' : '#ef4444'}`
+                      }}>
+                        <p style={{
+                          color: op.correta ? '#22c55e' : '#ef4444',
+                          fontSize: 12, margin: 0, lineHeight: 1.5, fontStyle: 'italic'
+                        }}>
+                          {op.explicacao}
+                        </p>
+                      </div>
                     )}
                   </div>
                 </div>
               )
             })}
           </div>
+
+          {/* Botão próxima */}
           {respondendo && (
-            <button onClick={proxima}
-              className="w-full mt-6 py-3 rounded-xl bg-[#0F0F0F] text-white font-medium text-sm flex items-center justify-center gap-2 hover:bg-[#8B6F47] transition-colors">
-              {questaoAtual < quiz.questoes.length-1 ? 'Próxima questão' : 'Ver resultado'} <ArrowRight size={16}/>
+            <button
+              onClick={proxima}
+              style={{
+                width: '100%', marginTop: 24, padding: '14px',
+                borderRadius: 14, background: '#8B6F47', color: '#FAF7F2',
+                fontSize: 14, fontWeight: 600, border: 'none', cursor: 'pointer',
+                display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8,
+                transition: 'background 0.2s'
+              }}
+            >
+              {questaoAtual < quiz.questoes.length - 1 ? 'Próxima questão' : 'Ver resultado'}
+              <ArrowRight size={16} />
             </button>
           )}
+        </div>
+
+        {/* Indicadores de questões */}
+        <div style={{
+          display: 'flex', gap: 6, justifyContent: 'center', marginTop: 20, flexWrap: 'wrap'
+        }}>
+          {quiz.questoes.map((_, i) => {
+            const respondida = respostas[i] !== undefined
+            const acertou = respondida && quiz.questoes[i].opcoes[respostas[i]]?.correta
+            let bg = '#2a2a2a'
+            if (i === questaoAtual) bg = '#8B6F47'
+            else if (respondida && acertou) bg = '#22c55e'
+            else if (respondida && !acertou) bg = '#ef4444'
+
+            return (
+              <div key={i} style={{
+                width: 8, height: 8, borderRadius: '50%',
+                background: bg, transition: 'background 0.3s'
+              }} />
+            )
+          })}
         </div>
       </div>
     </div>

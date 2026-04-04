@@ -5,20 +5,20 @@ import ProgressBar from '../components/ProgressBar'
 import { Award, BookOpen, Clock, Star } from 'lucide-react'
 
 const MODULOS = [
-  { id:'1', titulo:'Bem-vinda à Pluz Tech', icone:'🏢', aulas:6, duracao:45, progresso:100, status:'concluido' },
-  { id:'2', titulo:'Home Office e Contratação', icone:'🏠', aulas:5, duracao:30, progresso:60, status:'em_andamento' },
-  { id:'3', titulo:'Ferramentas da Equipe', icone:'🛠️', aulas:5, duracao:60, progresso:0, status:'disponivel' },
-  { id:'4', titulo:'Automações e IA', icone:'🤖', aulas:6, duracao:40, progresso:0, status:'bloqueado' },
-  { id:'5', titulo:'Ser Assistente Remota', icone:'💼', aulas:5, duracao:50, progresso:0, status:'bloqueado' },
-  { id:'6', titulo:'Dicionário da Assistência', icone:'📚', aulas:1, duracao:20, progresso:0, status:'bloqueado' },
-  { id:'7', titulo:'Regras e Prioridades', icone:'📋', aulas:3, duracao:35, progresso:0, status:'bloqueado' },
-  { id:'8', titulo:'Estratégias de Atendimento', icone:'💬', aulas:6, duracao:45, progresso:0, status:'bloqueado' },
-  { id:'9', titulo:'Agendamentos', icone:'📅', aulas:5, duracao:30, progresso:0, status:'bloqueado' },
+  { id:'1', titulo:'Bem-vinda à Pluz Tech', icone:'🏢', aulas:6, duracao:45, progresso:0, status:'disponivel' },
+  { id:'2', titulo:'Home Office e Contratação', icone:'🏠', aulas:5, duracao:35, progresso:0, status:'bloqueado' },
+  { id:'3', titulo:'Ferramentas', icone:'🛠️', aulas:5, duracao:60, progresso:0, status:'bloqueado' },
+  { id:'4', titulo:'Automações e IA', icone:'🤖', aulas:5, duracao:40, progresso:0, status:'bloqueado' },
+  { id:'5', titulo:'Ser Assistente Remota', icone:'💼', aulas:6, duracao:55, progresso:0, status:'bloqueado' },
+  { id:'6', titulo:'Dicionário da Assistência', icone:'📚', aulas:4, duracao:25, progresso:0, status:'bloqueado' },
+  { id:'7', titulo:'Regras Básicas e Prioridades', icone:'📋', aulas:5, duracao:40, progresso:0, status:'bloqueado' },
+  { id:'8', titulo:'Estratégias de Atendimento', icone:'💬', aulas:7, duracao:55, progresso:0, status:'bloqueado' },
+  { id:'9', titulo:'Agendamentos', icone:'📅', aulas:5, duracao:35, progresso:0, status:'bloqueado' },
   { id:'10', titulo:'Copiloto no Chatwoot', icone:'🤝', aulas:4, duracao:25, progresso:0, status:'bloqueado' },
-  { id:'11', titulo:'Comunicação Interna', icone:'👥', aulas:4, duracao:20, progresso:0, status:'bloqueado' },
+  { id:'11', titulo:'Comunicação Interna', icone:'👥', aulas:4, duracao:25, progresso:0, status:'bloqueado' },
   { id:'12', titulo:'Escopos: Suporte e Supervisão', icone:'🎯', aulas:3, duracao:35, progresso:0, status:'bloqueado' },
-  { id:'13', titulo:'Situações Gerais', icone:'⚡', aulas:4, duracao:40, progresso:0, status:'bloqueado' },
-  { id:'14', titulo:'Procedimentos e Objeções', icone:'💆‍♀️', aulas:1, duracao:60, progresso:0, status:'bloqueado' },
+  { id:'13', titulo:'Situações Gerais', icone:'⚡', aulas:5, duracao:45, progresso:0, status:'bloqueado' },
+  { id:'14', titulo:'Procedimentos e Objeções', icone:'💆‍♀️', aulas:4, duracao:60, progresso:0, status:'bloqueado' },
 ]
 
 const CONQUISTAS = [
